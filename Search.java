@@ -1,6 +1,7 @@
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.sql.Array;
 import java.util.*;
 
 /**
@@ -10,10 +11,14 @@ import java.util.*;
 public class Search {
     private static Map<String, City> cityMap = new HashMap<>();
 
+    private static Map<City, List<City>> cityGraph = new HashMap<>();
+
+    //private static List<City> cityList = new ArrayList<>();
+
     public static void main(String[] args) throws IOException {
 
             setCities("city.dat");
-            //setEdges("edge.dat");
+            setEdges("edge.dat");
 
     }
 
@@ -46,6 +51,64 @@ public class Search {
                 //System.out.println(longNum);
 
             }
+
         }
+
     }
+
+    public static void setEdges(String filename) throws IOException {
+
+        try (BufferedReader in = new BufferedReader(new FileReader(filename))) {
+
+            in.readLine(); //skip two empty spaces on the top of edge.dat file
+            in.readLine();
+
+            String edgeLine = in.readLine();
+
+            while (edgeLine != null) {
+
+                String fields[] = edgeLine.split("\\s+");
+
+                String city1 = fields[0]; //city 1
+                String city2 = fields[1]; //city 2
+
+                City cit1 = cityMap.get(city1);
+
+                City cit2 = cityMap.get(city2);
+
+                if (!cityGraph.containsKey(cit1)) {
+
+                    ArrayList<City> individualList = new ArrayList<>();
+
+                    cityGraph.put(cit1, individualList);
+
+                }
+
+                cityGraph.get(cit1).add(cit2);
+
+                if (!cityGraph.containsKey(cit2)) {
+
+                    ArrayList<City> individualList = new ArrayList<>();
+
+                    cityGraph.put(cit2, individualList);
+
+                }
+
+                cityGraph.get(cit2).add(cit1);
+                //System.out.println(city1 + " " + city2);
+
+                edgeLine = in.readLine();
+
+            }
+
+            //for (Map.Entry<City, List<City>> entry : cityGraph.entrySet()) {
+
+            //    System.out.println("Key: " + entry.getKey().toString() + ", Value: " + entry.getValue().toString());
+
+            //}
+
+        }
+
+    }
+
 }

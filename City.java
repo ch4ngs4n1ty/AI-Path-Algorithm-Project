@@ -1,3 +1,5 @@
+import java.util.*;
+
 /**
  * Student implementation of the city.
  *
@@ -9,7 +11,7 @@ public class City {
     String state;
     double latitude;
     double longitude;
-
+    public List<City> neighborList = new ArrayList<City>(); //list of neighbors for each city
 
     public City(String city, String state, double latitude, double longitude) {
 
@@ -41,6 +43,36 @@ public class City {
     public double getLong() {
 
         return this.longitude;
+
+    }
+
+    public void getNeighbors(City neighbor) {
+
+        neighborList.add(neighbor);
+
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof City)) return false;
+
+        City city = (City) o;
+
+        return city.equals(city.city);
+    }
+
+    @Override
+    public int hashCode() {
+
+        return city.hashCode();
+
+    }
+
+    @Override
+    public String toString() {
+
+        return city;
 
     }
 
