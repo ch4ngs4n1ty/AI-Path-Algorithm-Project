@@ -11,7 +11,7 @@ public class City {
     String state;
     double latitude;
     double longitude;
-    public List<City> neighborList = new ArrayList<City>(); //list of neighbors for each city
+    public ArrayList<City> neighborList;//list of neighbors for each city
 
     public City(String city, String state, double latitude, double longitude) {
 
@@ -19,6 +19,8 @@ public class City {
         this.state = state;
         this.latitude = latitude;
         this.longitude = longitude;
+
+        this.neighborList =  new ArrayList<City>();
 
     }
 
@@ -46,9 +48,15 @@ public class City {
 
     }
 
-    public void getNeighbors(City neighbor) {
+    public void addNeighbors(City city) {
 
-        neighborList.add(neighbor);
+        neighborList.add(city);
+
+    }
+
+    public ArrayList<City> getNeighbors() {
+
+        return this.neighborList;
 
     }
 

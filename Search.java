@@ -11,7 +11,7 @@ import java.util.*;
 public class Search {
     private static Map<String, City> cityMap = new HashMap<>();
 
-    private static Map<City, List<City>> cityGraph = new HashMap<>();
+    //private static Map<City, ArrayList<City>> cityGraph = new HashMap<>();
 
     //private static List<City> cityList = new ArrayList<>();
 
@@ -19,6 +19,17 @@ public class Search {
 
             setCities("city.dat");
             setEdges("edge.dat");
+
+            String cityInput1 = ("Input the start city: ");
+
+            String cityInput2 = ("Input the goal city: ");
+
+            City start = cityMap.get(cityInput1);
+            City goal = cityMap.get(cityInput2);
+
+            List<City> bfsPath = BFS.bfs(start,goal);
+
+            System.out.println(bfsPath);
 
     }
 
@@ -76,6 +87,10 @@ public class Search {
 
                 City cit2 = cityMap.get(city2);
 
+                cit1.addNeighbors(cit2);
+                cit2.addNeighbors(cit1);
+
+                /**
                 if (!cityGraph.containsKey(cit1)) {
 
                     ArrayList<City> individualList = new ArrayList<>();
@@ -97,16 +112,31 @@ public class Search {
                 cityGraph.get(cit2).add(cit1);
                 //System.out.println(city1 + " " + city2);
 
+                 */
                 edgeLine = in.readLine();
 
             }
 
-            //for (Map.Entry<City, List<City>> entry : cityGraph.entrySet()) {
+            /*
+            for (Map.Entry<City, List<City>> entry : cityGraph.entrySet()) {
 
-            //    System.out.println("Key: " + entry.getKey().toString() + ", Value: " + entry.getValue().toString());
+                System.out.println("Key: " + entry.getKey().toString() + ", Value: " + entry.getValue().toString());
 
-            //}
+            }
 
+
+            System.out.println("Full City Graph:");
+            for (City city : cityMap.values()) {
+                System.out.print(city.toString() + ": ");
+                List<City> neighbors = city.getNeighbors();
+                System.out.println(neighbors);
+                for (City neighbor : neighbors) {
+                    System.out.print(neighbor.toString() + " ");
+                }
+                System.out.println();
+
+
+                */
         }
 
     }
