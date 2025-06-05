@@ -1,15 +1,18 @@
 import java.util.*;
 
+/**
+ *
+ *
+ *
+ */
 public class BFS {
 
     public static List<City> bfs(City start, City finish) {
 
-        //Set<City> visitedCity = new HashSet<>();
         Queue<City> queueCity = new LinkedList<>();
         Map<City, City> predecessors = new HashMap<>();
 
         queueCity.add(start);
-        //visitedCity.add(start);
         predecessors.put(start, start);
 
         while (!queueCity.isEmpty()) {
@@ -32,8 +35,6 @@ public class BFS {
 
                         predecessors.put(neighbor, current);
                         queueCity.add(neighbor);
-
-                        //visitedCity.add(neighbor);
 
                     }
 

@@ -20,9 +20,13 @@ public class Search {
             setCities("city.dat");
             setEdges("edge.dat");
 
-            String cityInput1 = ("Input the start city: ");
+            Scanner scanner = new Scanner(System.in);
 
-            String cityInput2 = ("Input the goal city: ");
+            System.out.print("Input the start city: ");
+            String cityInput1 = scanner.nextLine().trim();
+
+            System.out.print("Input the goal city: ");
+            String cityInput2 = scanner.nextLine().trim();
 
             City start = cityMap.get(cityInput1);
             City goal = cityMap.get(cityInput2);
