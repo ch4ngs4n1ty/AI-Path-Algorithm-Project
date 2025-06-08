@@ -2,7 +2,7 @@ import java.io.*;
 import java.util.*;
 
 /**
- *
+ * To compile on CS machines do this in the terminal: ssh elc6696@glados.cs.rit.edu
  *
  */
 public class Search {
@@ -31,8 +31,10 @@ public class Search {
             City goal = cityMap.get(cityInput2);
 
             List<City> bfsPath = BFS.bfs(start,goal);
+            List<City> dfsPath = DFS.dfs(start,goal);
 
-            System.out.println(bfsPath);
+            //System.out.println(bfsPath);
+            System.out.println(dfsPath);
 
             StringBuilder output = new StringBuilder();
 
