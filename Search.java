@@ -34,23 +34,24 @@ public class Search {
             List<City> dfsPath = DFS.dfs(start,goal);
 
             //System.out.println(bfsPath);
-            System.out.println(dfsPath);
+            //System.out.println(dfsPath);
 
             StringBuilder output = new StringBuilder();
 
             output.append("Breadth-First Search Results: \n");
 
             for (City city : bfsPath) {
-
                 output.append(city.getCity()).append("\n");
-
             }
+
+            output.append("Depth-First Search Results: \n");
 
             try (BufferedWriter writer = new BufferedWriter(new FileWriter(args[1]))) {
 
                 writer.write(output.toString());
 
             }
+
         }
     }
 
