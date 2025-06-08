@@ -11,7 +11,7 @@ public class City {
     String state;
     double latitude;
     double longitude;
-    public ArrayList<City> neighborList;//list of neighbors for each city
+    public ArrayList<City> neighborList; //list of neighbors for each city
 
     public City(String city, String state, double latitude, double longitude) {
 
