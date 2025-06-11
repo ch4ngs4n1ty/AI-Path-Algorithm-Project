@@ -13,7 +13,7 @@ public class City {
     String state;
     double latitude;
     double longitude;
-    public ArrayList<City> neighborList; //list of neighbors for each city
+    private ArrayList<City> neighborList; //list of neighbors for each city
 
     public City(String city, String state, double latitude, double longitude) {
 
@@ -52,7 +52,7 @@ public class City {
 
     public static double getDist(City a, City b) { //represents the h(n) of the A* formula
 
-        double distance = sqrt(((a.getLat() - b.getLat()) * (a.getLat() - b.getLat()) + (a.getLon() - b.getLon()) * (a.getLon() - b.getLon() ) * 100));
+        double distance = sqrt(Math.pow(a.getLat() - b.getLat(), 2) + Math.pow(a.getLon() - b.getLon(), 2)) * 100;
 
         return distance;
 
@@ -75,9 +75,9 @@ public class City {
         if (this == o) return true;
         if (!(o instanceof City)) return false;
 
-        City city = (City) o;
+        City other = (City) o;
 
-        return city.equals(city.city);
+        return this.city.equals(other.city);
     }
 
     @Override

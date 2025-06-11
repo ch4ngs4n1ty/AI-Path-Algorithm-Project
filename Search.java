@@ -37,11 +37,14 @@ public class Search {
 
             List<City> bfsPath = BFS.bfs(start,goal);
             List<City> dfsPath = DFS.dfs(start,goal);
+            List<City> astarPATH = ASTAR.astar(start,goal);
 
             //System.out.println(bfsPath);
             //System.out.println(dfsPath);
 
             StringBuilder output = new StringBuilder();
+
+            output.append("\n");
 
             output.append("Breadth-First Search Results: \n");
 
@@ -49,7 +52,21 @@ public class Search {
                 output.append(city.getCity()).append("\n");
             }
 
+            output.append("\n");
+            output.append("\n");
+
             output.append("Depth-First Search Results: \n");
+
+            for (City city : dfsPath) {
+                output.append(city.getCity()).append("\n");
+            }
+
+            output.append("\n");
+            output.append("\n");
+
+            output.append("A* Search Results: ");
+
+
 
             try (BufferedWriter writer = new BufferedWriter(new FileWriter(args[1]))) {
 
