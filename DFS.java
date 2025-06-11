@@ -1,10 +1,22 @@
 import java.util.*;
 
 /**
+ * Depth-First Search class to find paths for cities.
+ *
  *
  */
 public class DFS {
 
+    /**
+     * Finds a path between two cities using Depth-First Search (DFS).
+     *
+     * Starts at the given start city and explores as far as possible along each branch before backtracking.
+     * Neighbors are visited in reverse alphabetical order.
+     *
+     * @param start  the starting City
+     * @param finish the goal City
+     * @return a list of City objects representing the path from start to finish or an empty list if no path is found
+     */
     public static List<City> dfs(City start, City finish) {
 
         Stack<City> stackCity = new Stack<>();
@@ -27,9 +39,11 @@ public class DFS {
 
             List<City> neighbors = current.getNeighbors();
 
-            Collections.sort(neighbors, new Comparator<City>() {
+            Collections.sort(neighbors, new Comparator<City>() { //Purpose of this is to sort neighbor's list in descending alphabetical order
                 public int compare(final City a, final City b) { //helper function allowing to sort neighbors descending alphabetical order
+
                     return b.getCity().compareTo(a.getCity());
+
                 }
 
             });

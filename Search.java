@@ -5,15 +5,29 @@ import java.util.*;
  * To compile on CS machines do this in the terminal: ssh elc6696@glados.cs.rit.edu
  * Token to access the SSH CS machine: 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
  *
- * City searching by utilizing basic AI algorithms building paths such as Breadth-First-Search,
- * Depth-First-Search, and A* search.
+ * Search class for finding paths between cities using AI algorithms.
+ * This class reads data, then finds and outputs paths between a specified start
+ * and goal city using three different algorithms such as
+ * Breadth-First Search, Depth-First Search, and A* Search.
+ * It outputs each path, the number of hops, and the total distance.
  *
  * @author Ethan Chang
  *
  */
 public class Search {
-    private static Map<String, City> cityMap = new HashMap<>();
+    private static Map<String, City> cityMap = new HashMap<>(); //stores the string and object of city
 
+
+    /**
+     * The main program that reads the city and edge data from .dat files,
+     * then reads the start and goal cities from the input file.
+     * Executes BFS, DFS, and A* algorithms to find paths,
+     * calculates the number of hops and total distance for each, and writes
+     * the results to the output file by using reader and writer.
+     *
+     * @param args the command-line arguments: input file and output file
+     * @throws IOException if an error occurs reading or writing files
+     **/
     public static void main(String[] args) throws IOException {
 
         if (args.length != 2) {
@@ -39,7 +53,7 @@ public class Search {
             List<City> bfsPath = BFS.bfs(start,goal);
             List<City> dfsPath = DFS.dfs(start,goal);
             List<City> astarPath = ASTAR.astar(start,goal);
-            
+
             StringBuilder output = new StringBuilder();
 
             output.append("\n");
