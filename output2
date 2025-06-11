@@ -9,6 +9,8 @@ Harrisburg
 Hartford
 Montpelier
 Boston
+That took 8 hops to find.
+Total distance = 3832 miles.
 
 
 Depth-First Search Results: 
@@ -24,6 +26,8 @@ Harrisburg
 Hartford
 Montpelier
 Boston
+That took 11 hops to find.
+Total distance = 4419 miles.
 
 
 A* Search Results: 
@@ -36,3 +40,5 @@ Harrisburg
 Hartford
 Montpelier
 Boston
+That took 8 hops to find.
+Total distance = 3832 miles.
