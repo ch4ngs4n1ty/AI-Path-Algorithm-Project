@@ -1,5 +1,7 @@
 import java.util.*;
 
+import static java.lang.Math.sqrt;
+
 /**
  * Student implementation of the city.
  *
@@ -42,9 +44,17 @@ public class City {
 
     }
 
-    public double getLong() {
+    public double getLon() {
 
         return this.longitude;
+
+    }
+
+    public static double getDist(City a, City b) { //represents the h(n) of the A* formula
+
+        double distance = sqrt(((a.getLat() - b.getLat()) * (a.getLat() - b.getLat()) + (a.getLon() - b.getLon()) * (a.getLon() - b.getLon() ) * 100));
+
+        return distance;
 
     }
 

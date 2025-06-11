@@ -4,6 +4,11 @@ import java.util.*;
 /**
  * To compile on CS machines do this in the terminal: ssh elc6696@glados.cs.rit.edu
  *
+ * City searching by utilizing basic AI algorithms building paths such as Breadth-First-Search,
+ * Depth-First-Search, and A* search.
+ *
+ * @author Ethan Chang
+ *
  */
 public class Search {
     private static Map<String, City> cityMap = new HashMap<>();
