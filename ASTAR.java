@@ -7,16 +7,16 @@ public class ASTAR {
 
         //distance equation: sqrt( (lat1 - la2) * (lat1 - lat2) + (lon1 - lon2) * (lon1 - lon2) ) * 100
 
-        Map<City,  Double> gCityVal = new HashMap<>();
+        Map<City, Double> gCityVal = new HashMap<>();
 
-        Map<City, City> predecessor = new HashMap<>();
+        Map<City, City> predecessors = new HashMap<>();
 
         PriorityQueue<astarNode> pqueueCity = new PriorityQueue<astarNode>(Comparator.comparingDouble(n -> n.f));
 
         Set<City> vistedCity = new HashSet<>();
 
         gCityVal.put(start, 0.0);
-        predecessor.put(start, start);
+        predecessors.put(start, start);
         double h = City.getDist(start, finish);
 
         pqueueCity.add(new astarNode(start, null, gCityVal.get(start), h));
@@ -24,6 +24,8 @@ public class ASTAR {
         while (!pqueueCity.isEmpty()) {
 
             astarNode current = pqueueCity.poll();
+
+            City currentCity = current.get_astarCity();
 
             if (current.get_astarCity().equals(finish)) {
 
@@ -35,23 +37,43 @@ public class ASTAR {
 
             for (City neighbor : neighbors) {
 
-                City currentCity = current.get_astarCity();
+                double update_gCityyVal = gCityVal.get(currentCity) + City.getDist(currentCity, neighbor);
 
-                double update_gCityyVal = gCityVal.get(current) + City.getDist(currentCity, neighbor);
-                vistedCity.add(current.get_astarCity());
-                predecessor.put(neighbor, currentCity);
+                if (!gCityVal.containsKey(neighbor) || update_gCityyVal < gCityVal.get(neighbor)) {
 
+                    gCityVal.put(neighbor, update_gCityyVal);
+                    vistedCity.add(currentCity);
+                    predecessors.put(neighbor, currentCity);
+                    double update_hCityVal = City.getDist(neighbor, finish);
+
+                    pqueueCity.add(new astarNode(neighbor, currentCity, update_gCityyVal, update_hCityVal));
+
+                }
+            }
+        }
+
+        List<City> cityPath = new LinkedList<>();
+
+        if (predecessors.containsKey(finish)) {
+
+            City cityCurrent = finish;
+
+            while (cityCurrent != start) {
+
+                cityPath.add(0, cityCurrent);
+                cityCurrent = predecessors.get(cityCurrent);
 
             }
 
+            cityPath.add(0, start);
 
+        } else {
+
+            return new ArrayList<>();
 
         }
 
-
-
-        return new ArrayList<>();
+        return cityPath;
 
     }
-
 }

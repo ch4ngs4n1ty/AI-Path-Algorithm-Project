@@ -37,7 +37,9 @@ public class Search {
 
             List<City> bfsPath = BFS.bfs(start,goal);
             List<City> dfsPath = DFS.dfs(start,goal);
-            List<City> astarPATH = ASTAR.astar(start,goal);
+            List<City> astarPath = ASTAR.astar(start,goal);
+
+            //System.out.println(astarPath);
 
             //System.out.println(bfsPath);
             //System.out.println(dfsPath);
@@ -64,9 +66,13 @@ public class Search {
             output.append("\n");
             output.append("\n");
 
-            output.append("A* Search Results: ");
+            output.append("A* Search Results: \n");
 
+            for (City city : astarPath) {
 
+                output.append(city.getCity()).append("\n");
+
+            }
 
             try (BufferedWriter writer = new BufferedWriter(new FileWriter(args[1]))) {
 

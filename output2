@@ -1,3 +1,4 @@
+
 Breadth-First Search Results: 
 Denver
 Topeka
@@ -8,4 +9,30 @@ Harrisburg
 Hartford
 Montpelier
 Boston
+
+
 Depth-First Search Results: 
+Denver
+Lincoln
+DesMoines
+SaintPaul
+Madison
+Springfield
+Indianapolis
+Columbus
+Harrisburg
+Hartford
+Montpelier
+Boston
+
+
+A* Search Results: 
+Denver
+Topeka
+JeffersonCity
+Frankfort
+Columbus
+Harrisburg
+Hartford
+Montpelier
+Boston
