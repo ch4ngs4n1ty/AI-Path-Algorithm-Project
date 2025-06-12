@@ -3,7 +3,7 @@ import java.util.*;
 
 /**
  * To compile on CS machines do this in the terminal: ssh elc6696@glados.cs.rit.edu
- * Token to access the SSH CS machine: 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
+ * Token to access the SSH CS machine: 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
  *
  * Search class for finding paths between cities using AI algorithms.
  * This class reads data, then finds and outputs paths between a specified start
@@ -134,7 +134,8 @@ public class Search {
 
             }
 
-            output.append("Total distance = " + Math.round(astarTotal) + " miles.");
+            output.append("Total distance = " + Math.round(astarTotal) + " miles.\n");
+            output.append("\n");
 
             try (BufferedWriter writer = new BufferedWriter(new FileWriter(args[1]))) {
 
