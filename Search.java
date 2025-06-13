@@ -4,7 +4,7 @@ import java.util.*;
 /**
  * To compile on CS machines do this in the terminal: ssh elc6696@glados.cs.rit.edu
  * Token to access the SSH CS machine: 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
- *
+ * <p>
  * Search class for finding paths between cities using AI algorithms.
  * This class reads data, then finds and outputs paths between a specified start
  * and goal city using three different algorithms such as
@@ -12,11 +12,9 @@ import java.util.*;
  * It outputs each path, the number of hops, and the total distance.
  *
  * @author Ethan Chang
- *
  */
 public class Search {
     private static Map<String, City> cityMap = new HashMap<>(); //stores the string and object of city
-
 
     /**
      * The main program that reads the city and edge data from .dat files,
@@ -41,110 +39,136 @@ public class Search {
 
         setEdges("edge.dat");
 
-        try (BufferedReader in = new BufferedReader(new FileReader(args[0]))) {
 
-            //getting start and goal city from input files
-            String cityInput1 = in.readLine().trim();
-            String cityInput2 = in.readLine().trim();
+        BufferedReader in;
 
-            City start = cityMap.get(cityInput1);
-            City goal = cityMap.get(cityInput2);
+        if (args[0].equals("-")) {
 
-            List<City> bfsPath = BFS.bfs(start,goal);
-            List<City> dfsPath = DFS.dfs(start,goal);
-            List<City> astarPath = ASTAR.astar(start,goal);
+            in = new BufferedReader(new InputStreamReader(System.in));
 
-            StringBuilder output = new StringBuilder();
+        } else {
 
-            output.append("\n");
-
-            output.append("Breadth-First Search Results: \n");
-
-            for (City city : bfsPath) {
-                output.append(city.getCity()).append("\n");
-            }
-
-            int bfsSteps = bfsPath.size() - 1;
-
-            output.append("That took " + bfsSteps + " hops to find.\n");
-
-            double bfsTotal = 0;
-
-            for (int i = 0; i < bfsSteps; i++) {
-
-                City a = bfsPath.get(i);
-                City b = bfsPath.get(i+1);
-
-                bfsTotal += City.getDist(a, b);
-
-            }
-
-            output.append("Total distance = " + Math.round(bfsTotal) + " miles.\n");
-
-
-            output.append("\n");
-            output.append("\n");
-
-            output.append("Depth-First Search Results: \n");
-
-            for (City city : dfsPath) {
-                output.append(city.getCity()).append("\n");
-            }
-
-            int dfsSteps = dfsPath.size() - 1;
-
-            output.append("That took " + dfsSteps + " hops to find.\n");
-
-            double dfsTotal = 0;
-
-            for (int i = 0; i < dfsSteps; i++) {
-
-                City a = dfsPath.get(i);
-                City b = dfsPath.get(i+1);
-
-                dfsTotal += City.getDist(a, b);
-
-            }
-
-            output.append("Total distance = " + Math.round(dfsTotal) + " miles.\n");
-
-            output.append("\n");
-            output.append("\n");
-
-            output.append("A* Search Results: \n");
-
-            for (City city : astarPath) {
-
-                output.append(city.getCity()).append("\n");
-
-            }
-
-            int astarSteps = astarPath.size() - 1;
-
-            output.append("That took " + astarSteps + " hops to find.\n");
-
-            double astarTotal = 0;
-
-            for (int i = 0; i < astarSteps; i++) {
-
-                City a = astarPath.get(i);
-                City b = astarPath.get(i+1);
-
-                astarTotal += City.getDist(a, b);
-
-            }
-
-            output.append("Total distance = " + Math.round(astarTotal) + " miles.\n");
-            output.append("\n");
-
-            try (BufferedWriter writer = new BufferedWriter(new FileWriter(args[1]))) {
-
-                writer.write(output.toString());
-
-            }
+            in = new BufferedReader(new FileReader(args[0]));
 
         }
+
+
+        //getting start and goal city from input files
+        String cityInput1 = in.readLine().trim();
+        String cityInput2 = in.readLine().trim();
+
+        City start = cityMap.get(cityInput1);
+        City goal = cityMap.get(cityInput2);
+
+        List<City> bfsPath = BFS.bfs(start, goal);
+        List<City> dfsPath = DFS.dfs(start, goal);
+        List<City> astarPath = ASTAR.astar(start, goal);
+
+        StringBuilder output = new StringBuilder();
+
+        output.append("\n");
+
+        output.append("Breadth-First Search Results: \n");
+
+        for (City city : bfsPath) {
+
+            output.append(city.getCity()).append("\n");
+
+        }
+
+        int bfsSteps = bfsPath.size() - 1;
+
+        output.append("That took " + bfsSteps + " hops to find.\n");
+
+        double bfsTotal = 0;
+
+        for (int i = 0; i < bfsSteps; i++) {
+
+            City a = bfsPath.get(i);
+            City b = bfsPath.get(i + 1);
+
+            bfsTotal += City.getDist(a, b);
+
+        }
+
+        output.append("Total distance = " + Math.round(bfsTotal) + " miles.\n");
+
+
+        output.append("\n");
+        output.append("\n");
+
+        output.append("Depth-First Search Results: \n");
+
+        for (City city : dfsPath) {
+
+            output.append(city.getCity()).append("\n");
+
+        }
+
+        int dfsSteps = dfsPath.size() - 1;
+
+        output.append("That took " + dfsSteps + " hops to find.\n");
+
+        double dfsTotal = 0;
+
+        for (int i = 0; i < dfsSteps; i++) {
+
+            City a = dfsPath.get(i);
+            City b = dfsPath.get(i + 1);
+
+            dfsTotal += City.getDist(a, b);
+
+        }
+
+        output.append("Total distance = " + Math.round(dfsTotal) + " miles.\n");
+
+        output.append("\n");
+        output.append("\n");
+
+        output.append("A* Search Results: \n");
+
+        for (City city : astarPath) {
+
+            output.append(city.getCity()).append("\n");
+
+        }
+
+        int astarSteps = astarPath.size() - 1;
+
+        output.append("That took " + astarSteps + " hops to find.\n");
+
+        double astarTotal = 0;
+
+        for (int i = 0; i < astarSteps; i++) {
+
+            City a = astarPath.get(i);
+            City b = astarPath.get(i + 1);
+
+            astarTotal += City.getDist(a, b);
+
+        }
+
+        output.append("Total distance = " + Math.round(astarTotal) + " miles.\n");
+        output.append("\n");
+
+        BufferedWriter writer;
+
+        if (args[1].equals("-")) {
+
+            writer = new BufferedWriter(new OutputStreamWriter(System.out));
+
+        } else {
+
+            writer = new BufferedWriter(new FileWriter(args[1]));
+
+        }
+
+        writer.write(output.toString());
+        writer.flush();
+        writer.close();
+
     }
+
 
     public static void setCities(String filename) throws IOException {
 
@@ -203,5 +227,6 @@ public class Search {
         }
 
     }
-
 }
+
+
