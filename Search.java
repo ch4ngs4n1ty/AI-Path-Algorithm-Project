@@ -35,27 +35,65 @@ public class Search {
 
         }
 
-        setCities("city.dat");
+        try {
 
-        setEdges("edge.dat");
+            setCities("city.dat");
 
+        } catch (FileNotFoundException e) {
 
-        BufferedReader in;
+            System.err.println("File not found: city.dat");
+            System.exit(0);
 
-        if (args[0].equals("-")) {
+        }
+        try {
 
-            in = new BufferedReader(new InputStreamReader(System.in));
+            setEdges("edge.dat");
 
-        } else {
+        } catch (FileNotFoundException e) {
 
-            in = new BufferedReader(new FileReader(args[0]));
+            System.err.println("File not found: edge.dat");
+            System.exit(0);
 
         }
 
+        BufferedReader in;
+
+        try {
+
+            if (args[0].equals("-")) {
+
+                in = new BufferedReader(new InputStreamReader(System.in));
+
+            } else {
+
+                in = new BufferedReader(new FileReader(args[0]));
+
+            }
+
+        } catch (FileNotFoundException e) {
+
+            System.err.println("File not found: " + args[0]);
+            System.exit(0);
+            return; //
+
+        }
 
         //getting start and goal city from input files
         String cityInput1 = in.readLine().trim();
         String cityInput2 = in.readLine().trim();
+
+        if (!cityMap.containsKey(cityInput1)) {
+
+            System.err.println("No such city: " + cityInput1);
+            System.exit(0);
+
+
+        } else if (!cityMap.containsKey(cityInput2)) {
+
+            System.err.println("No such city: " + cityInput2);
+            System.exit(0);
+
+        }
 
         City start = cityMap.get(cityInput1);
         City goal = cityMap.get(cityInput2);
@@ -223,9 +261,7 @@ public class Search {
                 edgeLine = in.readLine();
 
             }
-
         }
-
     }
 }
 
