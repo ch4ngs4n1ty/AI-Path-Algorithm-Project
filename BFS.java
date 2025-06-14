@@ -1,12 +1,28 @@
 import java.util.*;
 
 /**
+ * Implementation of Breadth-First Search to build paths
+ * from graph of cities.
+ *
+ * It was given with a start and finish city, finding the
+ * shortest path using BFS algorithm and return list of
+ * cities from start to finish.
  *
  *
- *
+ * @author Ethan Chang
  */
 public class BFS {
 
+    /**
+     * Gets the shortest path between two cities by utilizing
+     * Breadth-First Search. It begins from start city and
+     * checks neighbor list in ascending alphabetical order.
+     * Then it returns shortest path.
+     *
+     * @param start start city of graph map
+     * @param finish goal city of graph map
+     * @return list of City representing path from start to finish or empty list if no path found
+     */
     public static List<City> bfs(City start, City finish) {
 
         Queue<City> queueCity = new LinkedList<>();
