@@ -1,21 +1,26 @@
 import java.util.*;
 
 /**
- * Depth-First Search class to find paths for cities.
+ * Implementation of Depth-First Search to build paths
+ * from graph of cities
  *
+ * It was given with a start and finish city, finding
+ * the path using DFS algorithm and return list of cities
+ * from start to finish.
  *
+ * @author Ethan Chang
  */
 public class DFS {
 
     /**
-     * Finds a path between two cities using Depth-First Search (DFS).
+     * Gets the path between two cities by utilizing
+     * Depth-First Search. It begins from start city and
+     * checks neighbor list in descending alphabetical order.
+     * Then it returns a path.
      *
-     * Starts at the given start city and explores as far as possible along each branch before backtracking.
-     * Neighbors are visited in reverse alphabetical order.
-     *
-     * @param start  the starting City
-     * @param finish the goal City
-     * @return a list of City objects representing the path from start to finish or an empty list if no path is found
+     * @param start  start city of graph map
+     * @param finish goal city of graph map
+     * @return list of City representing path from start to finish or empty list if no path found
      */
     public static List<City> dfs(City start, City finish) {
 
@@ -39,8 +44,10 @@ public class DFS {
 
             List<City> neighbors = current.getNeighbors();
 
-            Collections.sort(neighbors, new Comparator<City>() { //Purpose of this is to sort neighbor's list in descending alphabetical order
-                public int compare(final City a, final City b) { //helper function allowing to sort neighbors descending alphabetical order
+            // Sort neighbors in descending alphabetical order with city's name.
+            // Keeps DFS path consistent and simple to match results.
+            Collections.sort(neighbors, new Comparator<City>() {
+                public int compare(final City a, final City b) {
 
                     return b.getCity().compareTo(a.getCity());
 

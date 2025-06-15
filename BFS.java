@@ -8,7 +8,6 @@ import java.util.*;
  * shortest path using BFS algorithm and return list of
  * cities from start to finish.
  *
- *
  * @author Ethan Chang
  */
 public class BFS {
