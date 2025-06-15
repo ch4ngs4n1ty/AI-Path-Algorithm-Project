@@ -43,6 +43,19 @@ public class BFS {
 
             List<City> neighbors = current.getNeighbors();
 
+
+            // Sort neighbors in ascending alphabetical order with city's name.
+            // Keeps BFS path consistent and simple to match results.
+            Collections.sort(neighbors, new Comparator<City>() {
+                @Override
+                public int compare(final City city1, final City city2) {
+
+                    return city1.getCity().compareTo(city2.getCity());
+
+                }
+
+            });
+
             if (neighbors != null) {
 
                 for (City neighbor : neighbors) {
