@@ -16,7 +16,7 @@ public class DFS {
      * Gets the path between two cities by utilizing
      * Depth-First Search. It begins from start city and
      * checks neighbor list in descending alphabetical order.
-     * Then it returns a path.
+     * Finally, it returns a path.
      *
      * @param start  start city of graph map
      * @param finish goal city of graph map

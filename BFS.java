@@ -16,7 +16,7 @@ public class BFS {
      * Gets the shortest path between two cities by utilizing
      * Breadth-First Search. It begins from start city and
      * checks neighbor list in ascending alphabetical order.
-     * Then it returns shortest path.
+     * Finally, it returns shortest path.
      *
      * @param start start city of graph map
      * @param finish goal city of graph map
