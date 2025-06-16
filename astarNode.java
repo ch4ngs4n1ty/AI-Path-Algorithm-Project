@@ -24,15 +24,10 @@ public class astarNode {
 
     }
 
-    /*
-    @Override
-    public boolean equals(Object o) {
+    public double getFVal() {
 
-        if (this == o) return true;
-
-        if (!(o instanceof City)) return false;
+        return this.f;
 
     }
-    */
 
 }

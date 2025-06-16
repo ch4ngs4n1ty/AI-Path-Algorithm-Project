@@ -1,25 +1,56 @@
 import java.util.*;
-import java.io.*;
 
+/**
+ * Implementation of A* Search to build paths
+ * from graph of cities.
+ *
+ * It was given with a start and finish city, finding the
+ * path using A* algorithm and return list of
+ * cities from start to finish.
+ *
+ * @author Ethan Chang
+ */
 public class ASTAR {
 
+    /**
+     * Gets the shortest path between two cities by utilizing
+     * A* Search. It begins from start city and
+     * checks neighbor list. Algorithm expands lowest
+     * f(n) node by adding up h(n) and g(n).
+     * Finally, it returns shortest path.
+     *
+     * @param start start city of graph map
+     * @param finish goal city of graph map
+     * @return list of City representing path from start to finish or empty list if no path found
+     */
     public static List<City> astar(City start, City finish) {
 
         //distance equation: sqrt( (lat1 - la2) * (lat1 - lat2) + (lon1 - lon2) * (lon1 - lon2) ) * 100
 
+        // Double will be the stored as g(n) value of city
         Map<City, Double> gCityVal = new HashMap<>();
 
         Map<City, City> predecessors = new HashMap<>();
 
-        PriorityQueue<astarNode> pqueueCity = new PriorityQueue<astarNode>(Comparator.comparingDouble(n -> n.f));
+        // Sorts the priority queue of A* object nodes
+        // Using priority queue data structure to always get lowest f(n) when using poll function
+        // Purpose is to sort total estimated cost which is f(n)
+        // Compares two A* nodes and lower f(n) will be first to check
+        PriorityQueue<astarNode> pqueueCity = new PriorityQueue<>(new Comparator<astarNode>() {
+            @Override
+            public int compare(astarNode astar1, astarNode astar2) {
 
-        Set<City> vistedCity = new HashSet<>();
+                return Double.compare(astar1.getFVal(), astar2.getFVal());
+
+            }
+
+        });
 
         gCityVal.put(start, 0.0);
         predecessors.put(start, start);
         double h = City.getDist(start, finish);
 
-        pqueueCity.add(new astarNode(start, null, gCityVal.get(start), h));
+        pqueueCity.add(new astarNode(start, null, 0.0, h)); // Starting astarNode added into priority queue
 
         while (!pqueueCity.isEmpty()) {
 
@@ -35,19 +66,23 @@ public class ASTAR {
 
             List<City> neighbors = current.get_astarCity().getNeighbors();
 
-            for (City neighbor : neighbors) {
+            if (neighbors != null) {
 
-                double update_gCityyVal = gCityVal.get(currentCity) + City.getDist(currentCity, neighbor);
+                for (City neighbor : neighbors) {
 
-                if (!gCityVal.containsKey(neighbor) || update_gCityyVal < gCityVal.get(neighbor)) {
+                    // Calculating g value for this specific neighbor
+                    double update_gCityVal = gCityVal.get(currentCity) + City.getDist(currentCity, neighbor);
 
-                    gCityVal.put(neighbor, update_gCityyVal);
-                    vistedCity.add(currentCity);
-                    predecessors.put(neighbor, currentCity);
-                    double update_hCityVal = City.getDist(neighbor, finish);
+                    // If this neighbor hasn't been checked yet or if the updated g(n) is less than neighbor's original g value
+                    if (!gCityVal.containsKey(neighbor) || update_gCityVal < gCityVal.get(neighbor)) {
 
-                    pqueueCity.add(new astarNode(neighbor, currentCity, update_gCityyVal, update_hCityVal));
+                        gCityVal.put(neighbor, update_gCityVal); //adds unchecked neighbor into map with updated g(n) value
 
+                        predecessors.put(neighbor, currentCity);
+                        double update_hCityVal = City.getDist(neighbor, finish);
+                        pqueueCity.add(new astarNode(neighbor, currentCity, update_gCityVal, update_hCityVal));
+
+                    }
                 }
             }
         }
