@@ -56,17 +56,6 @@ public class City {
     }
 
     /**
-     * Return state of city
-     *
-     * @return string of state name
-     */
-    public String getState() {
-
-        return this.state; //probably won't be needed for this project
-
-    }
-
-    /**
      * Return latitude of city
      *
      * @return double integer of latitude
