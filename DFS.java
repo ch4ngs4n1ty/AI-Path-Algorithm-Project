@@ -47,6 +47,7 @@ public class DFS {
             // Sort neighbors in descending alphabetical order with city's name.
             // Keeps DFS path consistent and simple to match results.
             Collections.sort(neighbors, new Comparator<City>() {
+                @Override
                 public int compare(final City a, final City b) {
 
                     return b.getCity().compareTo(a.getCity());
