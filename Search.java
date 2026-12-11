@@ -3,7 +3,6 @@ import java.util.*;
 
 /**
  * To compile on CS machines do this in the terminal: ssh elc6696@glados.cs.rit.edu
- * Token to pull from GitHub: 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
  *
  * Search class for finding paths between cities using AI algorithms.
  * This class reads data, then finds and outputs paths between a specified start
